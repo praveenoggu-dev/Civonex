@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+ENV/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.swn
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Frontend
+/frontend/web/node_modules/
+/frontend/web/.next/
+/frontend/web/out/
+/frontend/web/.env*
+/frontend/web/npm-debug.log*
+/frontend/web/yarn-debug.log*
+/frontend/web/yarn-error.log*
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS
+.DS_Store
+Thumbs.db

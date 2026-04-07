@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "civonex-frontend": "file:../frontend/web"
+  }
+}

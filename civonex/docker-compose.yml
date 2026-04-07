@@ -1,0 +1,67 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  db:
+    image: postgres:16
+    container_name: civonex_postgres
+    environment:
+      POSTGRES_USER: civonex_user
+      POSTGRES_PASSWORD: civonex_password
+      POSTGRES_DB: civonex
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - civonex_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U civonex_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # FastAPI Backend
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: civonex_backend
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://civonex_user:civonex_password@db:5432/civonex
+      SECRET_KEY: your-secret-key-change-this
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    volumes:
+      - ./backend:/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - civonex_network
+
+  # Next.js Frontend
+  frontend:
+    build:
+      context: ./frontend/web
+      dockerfile: Dockerfile
+    container_name: civonex_frontend
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: http://localhost:8000
+    volumes:
+      - ./frontend/web:/app
+    depends_on:
+      - backend
+    networks:
+      - civonex_network
+
+volumes:
+  postgres_data:
+
+networks:
+  civonex_network:
+    driver: bridge

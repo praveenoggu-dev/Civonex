@@ -1,0 +1,16 @@
+# Frontend local files
+web/node_modules/
+web/.next/
+web/out/
+web/.env*
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
